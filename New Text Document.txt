@@ -1,0 +1,41 @@
+what does html Does:
+
+<input type="text" id="inputField" placeholder="Type something">
+        <button id="submitBtn">Submit</button>
+        <p id="output"></p>
+
+Input field where users can type
+2. button in order to submit
+3. And show output 
+
+JavaScript step2:
+
+document.getElementById('submitBtn').addEventListener('click', function() {
+    let input = document.getElementById('inputField').value;
+    document.getElementById('output').innerText = "You entered: " + input;
+});
+
+
+This JavaScript code sets up a click event listener for a button and displays whatever the user types in an input field.
+
+JavaScript step3:
+
+document.getElementById('submitBtn').addEventListener('click', function() {
+    let input = document.getElementById('inputField').value;
+    document.getElementById('output').innerText = "You entered: " + input;
+});
+// Event delegation for dynamically added buttons
+document.getElementById('addBtn').addEventListener('click', function() {
+    let newButton = document.createElement('button');
+    newButton.innerText = "New Button";
+    document.getElementById('buttonContainer').appendChild(newButton);
+});
+document.getElementById('buttonContainer').addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON') {
+        alert('You clicked ' + e.target.innerText);
+    }
+});
+
+This script demonstrates event-driven programming in JavaScript, including basic event handling.
+
+When you type some text in the input field and click Submit, the text you entered is displayed just below the button. When you click Add New Button, a new button labeled “New Button” is added inside the container area. Finally, when you click any of these newly added buttons, an alert box appears showing which button you clicked.
